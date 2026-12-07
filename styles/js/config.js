@@ -632,6 +632,7 @@ charadex.page.prompts = {
   filters: {
     toggle: true,
     parameters: {
+      'Category': charadex.sheet.options.PromptTypes,
       'Affiliation': charadex.sheet.options.affiliation,
     }
   },
@@ -688,6 +689,7 @@ charadex.page.calendar = {
   sitePage: 'calendar',
   dexSelector: 'calendar',
   profileProperty: 'id',
+  profileToggle: false,
 
   sort: {
     toggle: true,
@@ -705,6 +707,7 @@ charadex.page.calendar = {
   filters: {
     toggle: true,
     parameters: {
+      'Category': charadex.sheet.options.CalendarTypes,
       'Affiliation': charadex.sheet.options.affiliation,
     }
   },
@@ -716,9 +719,9 @@ charadex.page.calendar = {
   },
 
   search: {
-    toggle: true,
+    toggle: false,
     filterToggle: false,
-    parameters: ['Title']
+    parameters: []
   },
 
   prevNext: {
@@ -739,12 +742,15 @@ charadex.page.calendar = {
   ],
 
   badgeColumns: {
-    affiliation: {               // name of the column
-      one: 'bg-one',      // value: 'style'
-      two: 'bg-two',      // value: 'style'
-      three: 'bg-three',  // value: 'style'
-      four: 'bg-four',     // value: 'style'
-      five: 'bg-five',      // value: 'style'
+    type: {               // name of the column
+      roleplay: 'bg-primary',  // value: 'style',
+      event: 'bg-info',
+      hiatus: 'bg-warning',
+      prompt: 'bg-primary',
+      deadline: 'bg-danger',
+      holiday: 'bg-secondary',
+      plot: 'bg-info',
+      phase: 'bg-info',
     },
   },
 

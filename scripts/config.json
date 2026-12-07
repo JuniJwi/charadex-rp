@@ -1,0 +1,28 @@
+{
+  "site": {
+    "title": "Charadex: RP",
+    "url": "https://junijwi.github.io/charadex-rp/",
+    "description": "Charadex: RP is a roleplay group site base that tracks character profiles, currencies, inventories, prompts, and lore!"
+  },
+  "sheets": {
+    "id": "1VHPmKI2mkyQCg2HPe4zXzK8YmhvGRcIrXf0qXoiwRUo",
+    "activityid": "1LvIIvAVdC6i-HHe35ukdlBd5dDdwqwwquaFA6jKuZOU",
+    "contentid": "1VHPmKI2mkyQCg2HPe4zXzK8YmhvGRcIrXf0qXoiwRUo"
+  },
+  "pages": {
+    "masterlist":      "characters",
+    "masterlistLog":   "character log",
+    "player":          "players",
+    "inventoryLog":    "inventory log",
+    "items":           "items",
+    "skills":          "skills",
+
+    "announcements":   "announcements",
+    "prompts":         "prompts",
+    "calendar":        "calendar",
+    "events":          "events",
+
+    "lore":            "lore",
+    "chapters":        "chapters"
+  }
+}
