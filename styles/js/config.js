@@ -600,9 +600,17 @@ charadex.page.announcements = {
     'content',
   ],
 
-  badgeColumns: {},
-
-}
+  badgeColumns: {
+    type: { 
+      general: 'bg-secondary',
+      event: 'bg-warning',
+      update: 'bg-success',
+      plot: 'bg-info',
+      psa: 'bg-danger',
+    }
+  }
+  
+};
 
 
 /* --------------------------------------------------------------- */
