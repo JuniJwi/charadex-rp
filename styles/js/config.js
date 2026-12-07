@@ -48,8 +48,7 @@ charadex.sheet = {
     events:          'events',          // @todo: user roleplay
 
     // contentid pages
-    lore:            'lore',
-    chapters:        'chapters',        // @todo: visual novel
+    lore:            'lore'
   },
 
   options: { // available options for values in your sheets used in search filters
@@ -609,7 +608,7 @@ charadex.page.announcements = {
       psa: 'bg-danger',
     }
   }
-  
+
 };
 
 
@@ -899,69 +898,6 @@ charadex.page.lore = {
   badgeColumns: {},
 
 }
-
-
-
-/* --------------------------------------------------------------- */
-/* chapters.html
-/* --------------------------------------------------------------- */
-charadex.page.chapters = {
-
-  // Dex Set Up
-  sheetID: charadex.sheet.contentid,
-  sheetPage: charadex.sheet.pages.chapters,
-  sitePage: 'chapters',
-  dexSelector: 'charadex',
-  profileProperty: 'name',
-
-  // Dex Options
-  sort: {
-    toggle: false,
-    sortProperty: 'name',
-    order: 'asc',
-    parameters: []
-  },
-
-  pagination: {
-    toggle: true,
-    bottomToggle: true,
-    amount: 24,
-  },
-
-  filters: {
-    toggle: true,
-    parameters: {
-      'Affiliation': charadex.sheet.options.affiliation,
-    }
-  },
-
-  fauxFolder: {
-    toggle: false,
-    folderProperty: '',
-    parameters: [],
-  },
-
-  search: {
-    toggle: true,
-    filterToggle: true,
-    parameters: ['Name', 'Characters']
-  },
-
-  prevNext: {
-    toggle: true,
-  },
-
-  fillBlanks: [
-    'summary',
-  ],
-
-  markdownColumns: [
-    'summary',
-  ],
-
-  badgeColumns: {},
-
-};
 
 
 /* --------------------------------------------------------------- */

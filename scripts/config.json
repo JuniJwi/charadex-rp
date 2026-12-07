@@ -22,7 +22,6 @@
     "calendar":        "calendar",
     "events":          "events",
 
-    "lore":            "lore",
-    "chapters":        "chapters"
+    "lore":            "lore"
   }
 }
