@@ -46,6 +46,7 @@ charadex.sheet = {
     prompts:         'prompts',
     calendar:        'calendar',        // @todo: a calendar
     events:          'events',          // @todo: user roleplay
+    posts:           'eventposts',      // @todo: posts
 
     // contentid pages
     lore:            'lore'
@@ -832,6 +833,33 @@ charadex.page.events = {
       four: 'bg-four',     // value: 'style'
       five: 'bg-five',      // value: 'style'
     },
+  },
+
+  relatedData: {
+
+    [charadex.sheet.pages.posts]: {
+
+      sheetPage: charadex.sheet.pages.posts,
+      primaryProperty: 'id', // The key of the field we are SEARCHING BY in primary array
+      relatedProperty: 'eventid', // The name of the field we are SEARCHING IN in secondary array
+      dexSelector: 'post',
+      profileProperty: 'timestamp', // The ID of the secondary field
+      profileToggle: false,
+
+      sort: {
+        toggle: true,
+        sortProperty: 'timestamp',
+        order: 'desc',
+        parameters: []
+      },
+
+      pagination: {
+        toggle: true,
+        bottomToggle: true,
+        amount: 12,
+      },
+    }
+
   },
 
 };

@@ -235,8 +235,60 @@
 
       </div>
 
-
     </div> <!-- End of Event Card -->
+
+    <!-- ------------ -->
+    <!-- Posts        -->
+    <!-- ------------ -->
+    <div id="post-gallery">
+      <div class="card bg-body-tertiary mb-4 p-4">
+
+        <!-- ----- -->
+        <!-- Title -->
+        <!-- ----- -->
+        <h4 class="text-primary mb-0 title"></h4>
+      </div>
+
+      <!-- headers -->
+      <div class="row m-n2 span-header">
+        <div class="col-md-2 col-6">Timestamp</div>
+        <div class="col-md-2 col-6">Mod</div>
+        <div class="col-md-2 col-6">Item</div>
+        <div class="col-md-2 col-6">Qty</div>
+        <div class="col">Reason</div>
+      </div>
+      <hr>
+      <!-- entries -->
+      <div class="post-list list"></div>
+
+      <div style="display: none;">
+        <!-- --------------------------------------------------------------- -->
+        <!-- List Item - Post                                                -->
+        <!-- --------------------------------------------------------------- -->
+        <div class="position-relative mb-2" id="post-gallery-item">
+          <div class="row">
+            <div class="col-md-2 col-6 text-muted timestamp"></div>
+            <div class="col-md-2 col-6"><a class="character characterlink"></a></div>
+            <div class="col-md-2 col-6 title"></div>
+            <div class="col-md-2 col-6 summary"></div>
+            <div class="col-md col-12 content"></div>
+          </div>
+        </div> <!-- End of Post -->
+
+      <!-- ---------- -->
+      <!-- Pagination -->
+      <!-- ---------- -->
+      <div style="display: none;" class="post-pagination-container">
+        <nav class="d-flex justify-content-center align-items-center">
+          <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
+          <ul class="pagination post-pagination post-pagination-top justify-content-center mb-0"></ul>
+          <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
+        </nav>
+      </div>
+
+      </div>
+    </div>
+    <!-- End of Posts -->
 
   </div> <!-- End of Repeat Items -->
 
