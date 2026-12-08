@@ -8,6 +8,7 @@ import { charadex } from '../charadex.js';
 /* Load
 ======================================================================= */
 document.addEventListener("DOMContentLoaded", async () => {
+  
   let dex = await charadex.initialize.page(
     null,
     charadex.page.events,
@@ -21,11 +22,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         let chapter = listData.profileArray[0];
 
         // Posts
-        let postData = await charadex.manageData.readInventoryLog(chapter.posts);
-
         if (charadex.tools.checkArray(chapter.posts)) {
           let posts = await charadex.initialize.page(
-            profile.posts,
+            chapter.posts,
             charadex.page.events.relatedData['posts'],
           );
           console.log('Initialized event posts!');
@@ -33,5 +32,5 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    charadex.tools.sloadPage('.softload', 100);
+    charadex.tools.loadPage('.softload', 100);
 });

@@ -329,11 +329,13 @@ charadex.manageData = {
    * @param {String} primaryKey         The key of the field we are SEARCHING BY in primary array
    * @param {String} secondaryPageName  The name of the secondary array sheet
    * @param {String} secondaryKey       The name of the field we are SEARCHING IN in secondary array
+   * @param {String} secondarySheetID   The spreadsheet ID of the secondary array, if it's different
    */
-  async relateData (primaryArray, primaryKey, secondaryPageName, secondaryKey) {
+  async relateData (primaryArray, primaryKey, secondaryPageName, secondaryKey, secondarySheetID = charadex.sheet.id) {
     let scrub = charadex.tools.scrub;
-    let secondaryArray = await charadex.importSheet(secondaryPageName);
-
+    let secondaryArray = await charadex.importSheet(secondaryPageName, secondarySheetID);
+    console.log("SECONDARY SPREADSHEET IMPORT:", secondaryArray);
+    
     for (let primaryEntry of primaryArray) {
       primaryEntry[scrub(secondaryPageName)] = [];
       for (let secondaryEntry of secondaryArray) {
@@ -460,7 +462,8 @@ charadex.importSheet = async (sheetPage, sheetID = charadex.sheet.id) => {
 
   // Fetch the sheet
   const importUrl = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:json&headers=1&tq=WHERE A IS NOT NULL&sheet=${sheetPage}`;
-
+  console.log("Import URL:", importUrl);
+  
   // Attempt to get it
   const sheetJSON = await fetch(importUrl).then(i => i.text()).catch(err => {
     return console.error(`${err} sheet. Please make sure that the sheet is public and that you're only using the ID.`);

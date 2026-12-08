@@ -46,7 +46,7 @@ charadex.sheet = {
     prompts:         'prompts',
     calendar:        'calendar',        // @todo: a calendar
     events:          'events',          // @todo: user roleplay
-    posts:           'eventposts',      // @todo: posts
+    posts:           'posts',      // @todo: posts
 
     // contentid pages
     lore:            'lore'
@@ -839,6 +839,7 @@ charadex.page.events = {
 
     [charadex.sheet.pages.posts]: {
 
+      sheetID: charadex.sheet.activityid,
       sheetPage: charadex.sheet.pages.posts,
       primaryProperty: 'id', // The key of the field we are SEARCHING BY in primary array
       relatedProperty: 'eventid', // The name of the field we are SEARCHING IN in secondary array

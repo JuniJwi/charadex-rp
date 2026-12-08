@@ -120,7 +120,7 @@
         <div style="display: none;" class="event-pagination-container">
           <nav class="pagination-nav d-flex justify-content-center align-items-center">
             <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
-            <ul class="pagination charadex-pagination charadex-pagination-top justify-content-center mb-0"></ul>
+            <ul class="pagination charadex-pagination event-pagination-top justify-content-center mb-0"></ul>
             <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
           </nav>
         </div>
@@ -145,7 +145,7 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- List Items Render Here                                            -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="row charadex-list list m-n2"></div>
+          <div class="row event-list list m-n2"></div>
           
           <!-- ----------------------------------------------------------------- -->
           <!-- Pagination                                                        -->
@@ -153,14 +153,14 @@
           <div style="display: none;" class="event-pagination-container">
             <nav class="pagination-nav d-flex justify-content-center align-items-center">
               <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
-              <ul class="pagination charadex-pagination charadex-pagination-bottom justify-content-center mb-0"></ul>
+              <ul class="pagination event-pagination event-pagination-bottom justify-content-center mb-0"></ul>
               <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
             </nav>
           </div>
         </div>
 
       </div> <!-- End of gallery-card -->
-    </div> <!-- End of charadex-gallery -->
+    </div> <!-- End of event-gallery -->
   </div> <!-- End of main-container -->
 
   <!-- ----------------------------------------------------------------- -->
@@ -181,9 +181,8 @@
         <div class="card-header">
           <div class="row m-n1 px-3 align-items-center">
             <div class="col p-1">
-              <h3 class="card-title mb-0"><a class="profilelink profileid" href=""></a></h3>
+              <h3 class="card-title mb-0"><a class="profilelink title" href=""></a></h3>
             </div>
-            <div class="col-auto p-1 categorybadge"></div>
           </div>
         </div>
         <div class="card-body d-flex flex-column flex-fill">
@@ -191,8 +190,10 @@
         </div>
         <div class="card-footer text-muted">
           <div class="row m-n1 px-3">
-            <div class="col p-1 characterlist"></div>
+            <div class="col p-1"><b>Start Date:</b> <span class="start"></span></div>
+            <div class="col p-1"><b>End Date:</b> <span class="end"></span></div>
           </div>
+          <div class="affiliationbadge"></div>
         </div>
       </div>
     </div> <!-- End of Event Thumb -->
@@ -208,87 +209,92 @@
         <div class="profileid m-auto"></div>
       </div>
 
-      <!-- Body -->
-      <div class="my-4">
-        <div class="card card-body mx-auto p-3" id="background">
+      <!-- Summary -->
+      <hr>
+      <div class="text-center summary"></div>
 
-          <div class="row col g-0" id="spriteframe">
-            <div id="speaker" class="p-3"></div>
-            <p><img src="" id="sprite"></p>
-          </div>
-
-          <div class="row col g-0 card">
-            <div id="speech" class="card-body"></div>
-          </div>
-
+      <!-- Dates -->
+      <hr>
+      <div class="row align-items-center mb-2">
+        <div class="col-md-2 col-6 ps-0 text-end text-truncate span-header">
+          Start Date
         </div>
-
-        <!-- Buttons -->
-        <div id="vn-buttons" class="d-flex mt-2 mx-auto justify-content-between">
-          <a class="btn btn-primary link" href="" role="button" id="prev-button">
-            <i class="fas fa-circle-chevron-left fa-fw ms-2"></i> Prev
-          </a>
-          <a class="btn btn-primary link" href="" role="button" id="next-button">
-            Next<i class="fas fa-circle-chevron-right fa-fw ms-2"></i>
-          </a>
+        <div class="col-md-4 col-6 text-center">
+          <span class="startdate"></span>
         </div>
-
-      </div>
-
-    </div> <!-- End of Event Card -->
-
-    <!-- ------------ -->
-    <!-- Posts        -->
-    <!-- ------------ -->
-    <div id="post-gallery">
-      <div class="card bg-body-tertiary mb-4 p-4">
-
-        <!-- ----- -->
-        <!-- Title -->
-        <!-- ----- -->
-        <h4 class="text-primary mb-0 title"></h4>
-      </div>
-
-      <!-- headers -->
-      <div class="row m-n2 span-header">
-        <div class="col-md-2 col-6">Timestamp</div>
-        <div class="col-md-2 col-6">Mod</div>
-        <div class="col-md-2 col-6">Item</div>
-        <div class="col-md-2 col-6">Qty</div>
-        <div class="col">Reason</div>
+        <div class="col-md-2 col-6 ps-0 text-end text-truncate span-header">
+          End Date
+        </div>
+        <div class="col-md-4 col-6 text-center">
+          <span class="enddate"></span>
+        </div>
       </div>
       <hr>
-      <!-- entries -->
-      <div class="post-list list"></div>
 
-      <div style="display: none;">
-        <!-- --------------------------------------------------------------- -->
-        <!-- List Item - Post                                                -->
-        <!-- --------------------------------------------------------------- -->
-        <div class="position-relative mb-2" id="post-gallery-item">
-          <div class="row">
-            <div class="col-md-2 col-6 text-muted timestamp"></div>
-            <div class="col-md-2 col-6"><a class="character characterlink"></a></div>
-            <div class="col-md-2 col-6 title"></div>
-            <div class="col-md-2 col-6 summary"></div>
-            <div class="col-md col-12 content"></div>
-          </div>
-        </div> <!-- End of Post -->
+      <!-- Body -->
+      <div class="description my-4"></div>
 
-      <!-- ---------- -->
-      <!-- Pagination -->
-      <!-- ---------- -->
-      <div style="display: none;" class="post-pagination-container">
-        <nav class="d-flex justify-content-center align-items-center">
-          <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
-          <ul class="pagination post-pagination post-pagination-top justify-content-center mb-0"></ul>
-          <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
-        </nav>
+      <!-- Link -->
+      <p class="text-end">
+        <a class="btn btn-primary link" href="" role="button">
+          Submit<i class="fas fa-circle-chevron-right fa-fw ms-2"></i>
+        </a>
+      </p>
+      
+      <!-- ------------ -->
+      <!-- Posts        -->
+      <!-- ------------ -->
+      <div id="post-gallery">
+        <div class="card bg-body-tertiary mb-4 p-4">
+
+          <!-- ----- -->
+          <!-- Title -->
+          <!-- ----- -->
+          <h4 class="text-primary mb-0 title"></h4>
+        </div>
+
+        <!-- headers -->
+        <div class="row m-n2 span-header">
+          <div class="col-md-2 col-6">Timestamp</div>
+          <div class="col-md-2 col-6">Mod</div>
+          <div class="col-md-2 col-6">Item</div>
+          <div class="col-md-2 col-6">Qty</div>
+          <div class="col">Reason</div>
+        </div>
+        <hr>
+        <!-- entries -->
+        <div class="post-list list"></div>
+
+        <div style="display: none;">
+          <!-- --------------------------------------------------------------- -->
+          <!-- List Item - Post                                                -->
+          <!-- --------------------------------------------------------------- -->
+          <div class="position-relative mb-2" id="post-gallery-item">
+            <div class="row">
+              <div class="col-md-2 col-6 text-muted timestamp"></div>
+              <div class="col-md-2 col-6"><a class="character characterlink"></a></div>
+              <div class="col-md-2 col-6 title"></div>
+              <div class="col-md-2 col-6 summary"></div>
+              <div class="col-md col-12 content"></div>
+            </div>
+          </div> <!-- End of Post -->
+
+        <!-- ---------- -->
+        <!-- Pagination -->
+        <!-- ---------- -->
+        <div style="display: none;" class="post-pagination-container">
+          <nav class="d-flex justify-content-center align-items-center">
+            <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
+            <ul class="pagination post-pagination post-pagination-top justify-content-center mb-0"></ul>
+            <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
+          </nav>
+        </div>
+
+        </div>
       </div>
+      <!-- End of Posts -->
 
-      </div>
-    </div>
-    <!-- End of Posts -->
+    </div> <!-- End of Event Card -->
 
   </div> <!-- End of Repeat Items -->
 

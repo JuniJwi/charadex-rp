@@ -84,7 +84,8 @@ charadex.initialize.page = async (dataArr, config, dataCallback, listCallback, c
         charadexData, 
         config.relatedData[page].primaryProperty, 
         page, 
-        config.relatedData[page].relatedProperty
+        config.relatedData[page].relatedProperty,
+        config.relatedData[page].sheetID,
       );
     }
   }
