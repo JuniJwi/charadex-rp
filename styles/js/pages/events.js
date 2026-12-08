@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           );
           console.log('Initialized event posts!');
 
-          // Set the characters' display tags
+          // Set the characters' display
           let characterLinkElements = document.querySelectorAll('.characterlink');
           characterLinkElements.forEach((element,ix) => {
             if (element.text) {

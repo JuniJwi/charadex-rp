@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     charadex.page.announcements, 
     (arr) => {
 
+      let pageUrl = charadex.url.getPageUrl(charadex.page.announcements.sitePage);
       for (let announcements of arr) {
 
         // Make the tags pretty and actually work <3
@@ -26,8 +27,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         announcements.fancytags = fancyTagArr.join(' ');
 
         // Set the author url
-        let pageUrl = charadex.url.getPageUrl(charadex.page.player.sitePage);
-        $('.authorlink').attr('href', charadex.url.addUrlParameters(pageUrl, { profile: announcements.author }));
+        let authorUrl = charadex.url.getPageUrl(charadex.page.player.sitePage);
+        $('.authorlink').attr('href', charadex.url.addUrlParameters(authorUrl, { profile: announcements.author }));
       }
   });
 

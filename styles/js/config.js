@@ -831,8 +831,8 @@ charadex.page.events = {
 
       sheetID: charadex.sheet.activityid,
       sheetPage: charadex.sheet.pages.posts,
-      primaryProperty: 'id', // The key of the field we are SEARCHING BY in primary array
-      relatedProperty: 'eventid', // The name of the field we are SEARCHING IN in secondary array
+      primaryProperty: 'id',        // The key of the field we are SEARCHING BY in primary array
+      relatedProperty: 'eventid',   // The name of the field we are SEARCHING IN in secondary array
       dexSelector: 'post',
       profileProperty: 'timestamp', // The ID of the secondary field
       profileToggle: false,
