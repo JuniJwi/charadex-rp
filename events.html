@@ -253,7 +253,7 @@
       <!-- Link -->
       <div class="row">
         <div class="col">
-          <a class="btn btn-primary" data-bs-toggle="collapse" data-bs-target=".summary-container" href="" role="button">Summary</a>
+          <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target=".summary-collapse" aria-expanded="false" aria-controls="summarycontainers">Summaries</button>
         </div>
         <div class="col-auto">
           <a class="btn btn-primary link" href="" role="button">
@@ -295,26 +295,27 @@
             </div>
           </div>
 
-        </div>
-
-        <!-- ------ -->
-        <!-- Search -->
-        <!-- ------ -->
-        <div style="display:none;" id="post-search-container">
-          <div class="row mb-2">
-            <!-- Search Filter -->
-            <div class="col-md-4 col-6" style="display: none;">
-              <label class="px-2" for="post-search-filter">Search for</label>
-              <select id="post-search-filter" class="form-control form-select"
-                aria-label="Select search parameter."></select>
-            </div>
-            <!-- Search Bar -->
-            <div class="col">
-              <label class="px-2" for="post-search">Search</label>
-              <input class="form-control search" type="search" placeholder="Search" id="post-search">
+          <!-- ------ -->
+          <!-- Search -->
+          <!-- ------ -->
+          <div style="display:none;" id="post-search-container">
+            <div class="row mb-2">
+              <!-- Search Filter -->
+              <div class="col-md-4 col-6" style="display: none;">
+                <label class="px-2" for="post-search-filter">Search for</label>
+                <select id="post-search-filter" class="form-control form-select"
+                  aria-label="Select search parameter."></select>
+              </div>
+              <!-- Search Bar -->
+              <div class="col">
+                <label class="px-2" for="post-search">Search</label>
+                <input class="form-control search" type="search" placeholder="Search" id="post-search">
+              </div>
             </div>
           </div>
+
         </div>
+
 
         <!-- ---------- -->
         <!-- Pagination -->
@@ -353,9 +354,9 @@
               </div>
               <!-- Image -->
               <div class="card-body">
-                <div class="summary summary-collapse collapse">
+                <div class="summary summary-collapse collapse multi-collapse">
                 </div>
-                <div class="content summary-collapse collapse show"></div>
+                <div class="content summary-collapse collapse summary-collapse show"></div>
               </div>
               <!-- footer -->
               <div class="card-footer text-muted text-end">

@@ -45,8 +45,8 @@ charadex.sheet = {
     announcements:   'announcements',
     prompts:         'prompts',
     calendar:        'calendar',        // @todo: a calendar
-    events:          'events',          // @todo: user roleplay
-    posts:           'posts',      // @todo: posts
+    events:          'events',
+    posts:           'posts',
 
     // contentid pages
     lore:            'lore'
