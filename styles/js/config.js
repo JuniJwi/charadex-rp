@@ -148,8 +148,8 @@ charadex.page.masterlist = {
   },
 
   pagination: {
-    toggle: true,
-    bottomToggle: true,
+    toggle: false,
+    bottomToggle: false,
     amount: 12,
   },
 
