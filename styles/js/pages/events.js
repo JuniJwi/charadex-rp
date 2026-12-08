@@ -73,7 +73,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
               element.href = characters[id]['characterlink'];
               element.setAttribute('target', '_blank');
-              element.appendChild(characters[id]['icon'].cloneNode());
             }
           });
           console.log('Added character information!');
@@ -93,7 +92,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               
               characterLinkElement.href = characters[id]['characterlink'];
               characterLinkElement.setAttribute('target', '_blank');
-              characterLinkElement.prepend(characters[id]['icon']);
+              characterLinkElement.appendChild(characters[id]['icon'].cloneNode());
 
               // let's also color their text...
               // here is the span class for dialogue
