@@ -11,13 +11,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   let dex = await charadex.initialize.page(
     null,
     charadex.page.events,
-    async (arr) => {
-      for (let event of arr) {
-        // Set the character url
-        const pageUrl = charadex.url.getPageUrl(charadex.page.masterlist.sitePage);
-        event.characterlink = charadex.url.addUrlParameters(pageUrl, {profile: charadex.tools.scrub(character)});
-      }
-    }, async (listData) => {
+    null,
+    async (listData) => {
 
       console.log("LIST DATA:", listData); 
       if (listData.type == 'profile') {
