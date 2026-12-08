@@ -46,8 +46,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           let icon = document.createElement('i');
           if (character.icon) {
             icon.classList.add(...character.icon.split(' '));
+            icon.style.color = character.rolecolor;
           }
-          characters[id]['icon'] = icon;
+          characters[id]['icon'] = icon.cloneNode();
           characters[id]['color'] = character.rolecolor;
         }
 
@@ -72,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
               element.href = characters[id]['characterlink'];
               element.setAttribute('target', '_blank');
-              element.prepend(characters[id]['icon']);
+              element.appendChild(characters[id]['icon'].cloneNode());
             }
           });
           console.log('Added character information!');
