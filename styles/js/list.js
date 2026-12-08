@@ -351,7 +351,13 @@ charadex.listFeatures.prevNextLink = function (pageUrl, galleryArray, profileArr
     const element = $(selector);
     if (profile) {
       element.attr('href', charadex.url.addUrlParameters(pageUrl, { profile: profile.profileid }));
-      element.find('span').text(profile.profileid);
+      
+      // default to profile ID for display if there is no other 'display' type field...
+      let displayName = profile.profileid;
+      if (profile.title) displayName = profile.title;
+      else if (profile.name) displayName = profile.name;
+      element.find('span').text(displayName);
+      
       element.show();
     } else {
       element.hide();

@@ -623,6 +623,10 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
   margin-bottom: 0.5rem;
 }
 
+.speech {
+  font-weight: 600;
+}
+
 /* ------------------------------------------------------------- */
 /* Bullets
 /* ------------------------------------------------------------- */
@@ -852,7 +856,8 @@ p:last-child {
 #charadex-gallery .list .card-header a,
 #prompt-gallery .list .card-header a,
 #player-gallery .list .card-header a,
-#item-gallery .list .card-header a {
+#item-gallery .list .card-header a,
+#post-gallery .list .card-header a {
   text-decoration: none;
 }
 #charadex-gallery .list .card-body img,

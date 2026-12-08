@@ -825,16 +825,6 @@ charadex.page.events = {
     'description',
   ],
 
-  badgeColumns: {
-    affiliation: {               // name of the column
-      one: 'bg-one',      // value: 'style'
-      two: 'bg-two',      // value: 'style'
-      three: 'bg-three',  // value: 'style'
-      four: 'bg-four',     // value: 'style'
-      five: 'bg-five',      // value: 'style'
-    },
-  },
-
   relatedData: {
 
     [charadex.sheet.pages.posts]: {
@@ -854,12 +844,30 @@ charadex.page.events = {
         parameters: []
       },
 
+      search: {
+        toggle: true,
+        filterToggle: true,
+        parameters: ['All', 'Character', 'Title', 'Summary', 'Content', 'Tags']
+      },
+
       pagination: {
         toggle: true,
         bottomToggle: true,
         amount: 12,
       },
-    }
+
+      fillBlanks: [
+        'character',
+        'title',
+        'summary',
+        'content',
+      ],
+
+      markdownColumns: [
+        'summary',
+        'content',
+      ],
+    },
 
   },
 

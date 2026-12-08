@@ -15,8 +15,7 @@ SITE_URL = 'https://junijwi.github.io/charadex-rp/'
 ACTIVITY_SHEET_ID = '1LvIIvAVdC6i-HHe35ukdlBd5dDdwqwwquaFA6jKuZOU'
 SHEET_PAGES = [
     'announcements',
-    'events',
-    'event posts'
+#    'events',
 ]
 
 # .. ------------------------------------------------- ..

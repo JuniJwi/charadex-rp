@@ -60,6 +60,22 @@
   <div class="loading text-primary"><i class="fa-solid fa-hourglass fa-spin fa-spin-reverse"></i></div>
 
   <!-- ----------------------------------------------------------------- -->
+  <!-- Side Anchor Navs                                                  -->
+  <!-- ----------------------------------------------------------------- -->
+  <div id="anchor-nav" class="softload" style="display: none;">
+    <div class="position-fixed to-top">
+      <a href="#header">
+        <i class="fa-solid fa-arrow-up fa-2xl" alt="Go to top."></i>
+      </a>
+    </div>
+    <div class="position-fixed to-bottom">
+      <a href="#footer">
+        <i class="fa-solid fa-arrow-down fa-2xl" alt="Go to bottom."></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------------- -->
   <!-- Main Container                                                    -->
   <!-- ----------------------------------------------------------------- -->
   <div id="main-container" class="container d-flex order-md-2 order-3">
@@ -206,7 +222,7 @@
       <!-- Hero Image -->
       <div class="cd-hero-title m-1 cd-prompt-background">
         <!-- Header -->
-        <div class="profileid m-auto"></div>
+        <div class="title m-auto"></div>
       </div>
 
       <!-- Summary -->
@@ -220,13 +236,13 @@
           Start Date
         </div>
         <div class="col-md-4 col-6 text-center">
-          <span class="startdate"></span>
+          <span class="start"></span>
         </div>
         <div class="col-md-2 col-6 ps-0 text-end text-truncate span-header">
           End Date
         </div>
         <div class="col-md-4 col-6 text-center">
-          <span class="enddate"></span>
+          <span class="end"></span>
         </div>
       </div>
       <hr>
@@ -235,49 +251,70 @@
       <div class="description my-4"></div>
 
       <!-- Link -->
+      <div class="row">
+        <div class="col">
+          <a class="btn btn-primary" data-bs-toggle="collapse" data-bs-target=".summary-container" href="" role="button">Summary</a>
+        </div>
+        <div class="col-auto">
+          <a class="btn btn-primary link" href="" role="button">
+            Submit<i class="fas fa-circle-chevron-right fa-fw ms-2"></i>
+          </a>
+        </div>
+      </div>
       <p class="text-end">
-        <a class="btn btn-primary link" href="" role="button">
-          Submit<i class="fas fa-circle-chevron-right fa-fw ms-2"></i>
-        </a>
       </p>
       
+      <hr>
+
       <!-- ------------ -->
       <!-- Posts        -->
       <!-- ------------ -->
       <div id="post-gallery">
-        <div class="card bg-body-tertiary mb-4 p-4">
 
-          <!-- ----- -->
-          <!-- Title -->
-          <!-- ----- -->
-          <h4 class="text-primary mb-0 title"></h4>
-        </div>
+        <!-- ----- -->
+        <!-- Title -->
+        <!-- ----- -->
+        <h4 class="text-primary d-flex justify-content-between align-items-center mb-0">
+          Posts
+          <a href="#post-filter-toggle" data-bs-toggle="collapse"><i class="fas fa-filter fa-fw"></i></a>
+        </h4>
+        <div class="collapse" id="post-filter-toggle">
 
-        <!-- headers -->
-        <div class="row m-n2 span-header">
-          <div class="col-md-2 col-6">Timestamp</div>
-          <div class="col-md-2 col-6">Mod</div>
-          <div class="col-md-2 col-6">Item</div>
-          <div class="col-md-2 col-6">Qty</div>
-          <div class="col">Reason</div>
-        </div>
-        <hr>
-        <!-- entries -->
-        <div class="post-list list"></div>
-
-        <div style="display: none;">
-          <!-- --------------------------------------------------------------- -->
-          <!-- List Item - Post                                                -->
-          <!-- --------------------------------------------------------------- -->
-          <div class="position-relative mb-2" id="post-gallery-item">
-            <div class="row">
-              <div class="col-md-2 col-6 text-muted timestamp"></div>
-              <div class="col-md-2 col-6"><a class="character characterlink"></a></div>
-              <div class="col-md-2 col-6 title"></div>
-              <div class="col-md-2 col-6 summary"></div>
-              <div class="col-md col-12 content"></div>
+          <!-- ------- -->
+          <!-- Filters -->
+          <!-- ------- -->
+          <div style="display:none;" id="post-filter-container">
+            <div class="row mb-2 gy-2" id="post-filters"></div>
+            <!-- Filters -->
+            <div style="display: none;">
+              <div class="col-md-6 col-12" id="post-filter">
+                <label class="px-2"></label>
+                <select class="form-control" multiple data-actions-box="true" data-icon-base="fa-solid"
+                  data-tick-icon="fa-check"></select>
+              </div>
             </div>
-          </div> <!-- End of Post -->
+          </div>
+
+        </div>
+
+        <!-- ------ -->
+        <!-- Search -->
+        <!-- ------ -->
+        <div style="display:none;" id="post-search-container">
+          <div class="row mb-2">
+            <!-- Search Filter -->
+            <div class="col-md-4 col-6" style="display: none;">
+              <label class="px-2" for="post-search-filter">Search for</label>
+              <select id="post-search-filter" class="form-control form-select"
+                aria-label="Select search parameter."></select>
+            </div>
+            <!-- Search Bar -->
+            <div class="col">
+              <label class="px-2" for="post-search">Search</label>
+              <input class="form-control search" type="search" placeholder="Search" id="post-search">
+            </div>
+          </div>
+        </div>
 
         <!-- ---------- -->
         <!-- Pagination -->
@@ -289,6 +326,54 @@
             <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
           </nav>
         </div>
+
+        <hr>
+
+        <!-- ---------------------- -->
+        <!-- List Items Render Here -->
+        <!-- ---------------------- -->
+        <div class="post-list list"></div>
+
+        <div style="display: none;">
+          <!-- --------------------------------------------------------------- -->
+          <!-- List Item - Post                                                -->
+          <!-- --------------------------------------------------------------- -->
+          <div class="post position-relative mb-2" id="post-gallery-item">
+            <div class="card bg-body-tertiary">
+              <!-- header -->
+              <div class="card-header">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h2 class="card-title title mb-0"></h2>
+                  </div>
+                  <div class="col-auto">
+                    <div class=""><a class="character characterlink"></a></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Image -->
+              <div class="card-body">
+                <div class="summary summary-collapse collapse">
+                </div>
+                <div class="content summary-collapse collapse show"></div>
+              </div>
+              <!-- footer -->
+              <div class="card-footer text-muted text-end">
+                <a href="#" class="timestamp"></a>
+              </div>
+            </div>
+          </div> <!-- End of Post -->
+
+          <!-- ---------- -->
+          <!-- Pagination -->
+          <!-- ---------- -->
+          <div style="display: none;" class="post-pagination-container">
+            <nav class="d-flex justify-content-center align-items-center">
+              <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
+              <ul class="pagination post-pagination post-pagination-bottom justify-content-center mb-0"></ul>
+              <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
+            </nav>
+          </div>
 
         </div>
       </div>
