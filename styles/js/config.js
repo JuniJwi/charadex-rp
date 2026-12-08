@@ -590,7 +590,6 @@ charadex.page.announcements = {
   
   fillBlanks: [
     'title',
-    'author',
     'summary',
     'content',
   ],
