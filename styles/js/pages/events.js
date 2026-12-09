@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               for (const ix in queryTargets) {
                 let childElements = contentElement.querySelectorAll(queryTargets[ix]);
                 childElements.forEach((element, ix) => {
-                  element.innerHTML = element.textContent.replaceAll(/“|"(.*?)"|”/g, colorSpeech);
+                  element.innerHTML = element.innerHTML.replaceAll(/“|"(.*?)"|”/g, colorSpeech);
                 })
               }
             } // end of 'if there is a character'

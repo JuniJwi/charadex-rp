@@ -839,7 +839,7 @@ charadex.page.events = {
       sort: {
         toggle: true,
         sortProperty: 'timestamp',
-        order: 'desc',
+        order: 'asc',
         parameters: []
       },
 
