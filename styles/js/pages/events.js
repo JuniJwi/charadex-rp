@@ -96,26 +96,34 @@ document.addEventListener("DOMContentLoaded", async () => {
 
               // let's also color their text...
               // here is the span class for dialogue
-              let speechTemplate = document.createElement('span');
-              speechTemplate.classList.add('speech');
-              speechTemplate.style.color = characters[id]['color'];
+              // let speechTemplate = document.createElement('span');
+              // speechTemplate.classList.add('speech');
+              // speechTemplate.style.color = characters[id]['color'];
+              let speechTag = `<span class="speech" style="${characters[id]['color']}">`
 
               // replacement function
               function colorSpeech(dialogue) {
-                let dialogueSpan = speechTemplate.cloneNode();
-                dialogueSpan.textContent = dialogue;
-                return dialogueSpan.outerHTML;
+                // let dialogueSpan = speechTemplate.cloneNode();
+                // dialogueSpan.innerHTML = dialogue;
+                // return dialogueSpan.outerHTML;
+                return `\\${speechTag}${dialogue}\\</span>`
               }
 
               // we want to target the content
               let contentElement = element.querySelector('.content');
-              let queryTargets = ['p', 'li', 'blockquote'];
-              for (const ix in queryTargets) {
-                let childElements = contentElement.querySelectorAll(queryTargets[ix]);
-                childElements.forEach((element, ix) => {
-                  element.innerHTML = element.innerHTML.replaceAll(/(?<!=)[“"](.*?)(?<!=)["”](?!>)/g, colorSpeech);
-                })
-              }
+              // @TODO: we purposefully did not use our usual markdown tool because
+              // it's easier to apply markdown after... might come back to this!
+              // let queryTargets = ['p', 'li', 'blockquote'];
+              // for (const ix in queryTargets) {
+              //   let childElements = contentElement.querySelectorAll(queryTargets[ix]);
+              //   childElements.forEach((element, ix) => {
+              //     element.innerHTML = element.innerHTML.replaceAll(/[“"](.*?)(?<!=)["”\n]/g, colorSpeech);
+              //   })
+              // }
+              let contentText = contentElement.innerText;
+              contentText = contentText.replaceAll(/[“"](.*?)(?<!=)["”\n]/g, colorSpeech);
+              contentElement.innerHTML = charadex.manageData.convertMarkdown(contentText);
+              
             } // end of 'if there is a character'
           });
           console.log('Formatted posts!');
