@@ -108,14 +108,14 @@ document.addEventListener("DOMContentLoaded", async () => {
               }
 
               // we want to target the content
-              // let contentElement = element.querySelector('.content');
-              // let queryTargets = ['p', 'li', 'blockquote'];
-              // for (const ix in queryTargets) {
-              //   let childElements = contentElement.querySelectorAll(queryTargets[ix]);
-              //   childElements.forEach((element, ix) => {
-              //     element.innerHTML = element.innerHTML.replaceAll(/(?<!=)[“"](.*?)(?<!=)["”](?!>)/g, colorSpeech);
-              //   })
-              // }
+              let contentElement = element.querySelector('.content');
+              let queryTargets = ['p', 'li'];
+              for (const ix in queryTargets) {
+                let childElements = contentElement.querySelectorAll(queryTargets[ix]);
+                childElements.forEach((element, ix) => {
+                  element.innerHTML = element.innerHTML.replaceAll(/(?<!=)[“"](.*?)(?<!=)["”](?!>)/g, colorSpeech);
+                })
+              }
             } // end of 'if there is a character'
           });
           console.log('Formatted posts!');
