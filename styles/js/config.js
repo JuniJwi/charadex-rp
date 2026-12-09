@@ -864,7 +864,6 @@ charadex.page.events = {
 
       markdownColumns: [
         'summary',
-        'content',
       ],
     },
 
