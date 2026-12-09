@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               //     element.innerHTML = element.innerHTML.replaceAll(/[“"](.*?)(?<!=)["”\n]/g, colorSpeech);
               //   })
               // }
-              let contentText = contentElement.innerText;
+              let contentText = contentElement.innerHTML;
               contentText = contentText.replaceAll(/[“"](.*?)(?<!=)["”\n]/g, colorSpeech);
               contentElement.innerHTML = charadex.manageData.convertMarkdown(contentText);
               
