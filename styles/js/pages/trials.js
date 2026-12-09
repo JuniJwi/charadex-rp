@@ -11,13 +11,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   
   let dex = await charadex.initialize.page(
     null,
-    charadex.page.events,
+    charadex.page.trials,
     null,
     async (listData) => {
 
       console.log("LIST DATA:", listData); 
       if (listData.type == 'profile') {
-        // we are viewing the content of the event chapter
+        // we are viewing the content of the trial chapter
 
         $('#main-container').css('height','auto');
         $('#anchor-nav').show();
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // get character info
         // ---------------------------//
         // we do this because there could be any number of characters participating
-        // in an event. Just easier to grab them all...
+        // in an trial. Just easier to grab them all...
         let characters = {};
         let characterData = await charadex.importSheet('characters');
         for (const character of characterData) {
@@ -60,9 +60,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (charadex.tools.checkArray(chapter.posts)) {
           let posts = await charadex.initialize.page(
             chapter.posts,
-            charadex.page.events.relatedData['posts'],
+            charadex.page.trials.relatedData['posts'],
           );
-          console.log('Initialized event posts!');
+          console.log('Initialized trial posts!');
 
           // Set the characters' display
           let characterLinkElements = document.querySelectorAll('.characterlink');

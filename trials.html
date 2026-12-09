@@ -9,8 +9,8 @@
   <!-- About Your Site                                                   -->
   <!-- ----------------------------------------------------------------- -->
   <link rel="shortcut icon" type="image/png" href="/charadex-rp/assets/favicon.png" />
-  <title>Charadex Events</title>
-  <meta name="title" content="Charadex Events" />
+  <title>Charadex Trials</title>
+  <meta name="title" content="Charadex Trials" />
   <meta name="type" content="website" />
   <meta name="url" content="/" />
   <meta name="image" content="/charadex-rp/assets/meta.png" />
@@ -21,7 +21,7 @@
   <meta name="robots" content="noimageai" />
 
   <!-- RSS Feed -->
-  <link rel="alternate" type="application/rss+xml" title="Charadex Events" href="/charadex-rp/public/events_feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Charadex Trials" href="/charadex-rp/public/trials_feed.xml">
 
   <!-- ----------------------------------------------------------------- -->
   <!-- Styles                                                            -->
@@ -53,7 +53,7 @@
     rel="stylesheet">
 </head>
 
-<body id="event-body" class="d-flex">
+<body id="trial-body" class="d-flex">
   <!-- ----------------------------------------------------------------- -->
   <!-- Header                                                            -->
   <!-- ----------------------------------------------------------------- -->
@@ -80,7 +80,7 @@
   <!-- Main Container                                                    -->
   <!-- ----------------------------------------------------------------- -->
   <div id="main-container" class="container d-flex order-md-2 order-3">
-    <div id="event-gallery" class="w-100 d-flex flex-column softload">
+    <div id="trial-gallery" class="w-100 d-flex flex-column softload">
 
       <!-- ----------------------------------------------------------------- -->
       <!-- UI                                                                -->
@@ -88,25 +88,25 @@
       <div id="search-options" class="mx-md-3 mx-0 mb-2">
 
         <!-- Title -->
-        <h1 class="text-center"><a href="/charadex-rp/events">Events</a></h1>
+        <h1 class="text-center"><a href="/charadex-rp/trials">Trials</a></h1>
 
         <!-- Faux Folders -->
-        <div style="display:none;" id="event-folder-container">
-          <div class="row mb-2" id="event-folders"></div>
+        <div style="display:none;" id="trial-folder-container">
+          <div class="row mb-2" id="trial-folders"></div>
           <!-- Button Items -->
           <div style="display:none;">
-            <div class="col-md-4 col-6 p-1" id="event-folder">
+            <div class="col-md-4 col-6 p-1" id="trial-folder">
               <a class="btn btn-dark d-block" href=""></a>
             </div>
           </div>
         </div>
 
         <!-- Filters -->
-        <div style="display:none;" id="event-filter-container">
-          <div class="row mb-2 gy-2" id="event-filters"></div>
+        <div style="display:none;" id="trial-filter-container">
+          <div class="row mb-2 gy-2" id="trial-filters"></div>
           <!-- Filter Items -->
           <div style="display: none;">
-            <div class="col-md-6 col-12" id="event-filter">
+            <div class="col-md-6 col-12" id="trial-filter">
               <label class="px-2"></label>
               <select class="form-control" multiple data-actions-box="true" data-icon-base="fa-solid"
                 data-tick-icon="fa-check"></select>
@@ -115,18 +115,18 @@
         </div>
 
         <!-- Search -->
-        <div style="display:none;" id="event-search-container">
+        <div style="display:none;" id="trial-search-container">
           <div class="row mb-2">
             <!-- Search Filter -->
             <div class="col-md-4 col-6" style="display: none;">
-              <label class="px-2" for="event-search-filter">Search for</label>
-              <select id="event-search-filter" class="form-control form-select"
+              <label class="px-2" for="trial-search-filter">Search for</label>
+              <select id="trial-search-filter" class="form-control form-select"
                 aria-label="Select search parameter."></select>
             </div>
             <!-- Search Bar -->
             <div class="col">
-              <label class="px-2" for="event-search">Search</label>
-              <input class="form-control search" type="search" placeholder="Search" id="event-search">
+              <label class="px-2" for="trial-search">Search</label>
+              <input class="form-control search" type="search" placeholder="Search" id="trial-search">
             </div>
           </div>
         </div>
@@ -134,10 +134,10 @@
         <!-- ----------------------------------------------------------------- -->
         <!-- Pagination                                                        -->
         <!-- ----------------------------------------------------------------- -->
-        <div style="display: none;" class="event-pagination-container">
+        <div style="display: none;" class="trial-pagination-container">
           <nav class="d-flex justify-content-center align-items-center">
             <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
-            <ul class="pagination event-pagination event-pagination-top justify-content-center mb-0"></ul>
+            <ul class="pagination trial-pagination trial-pagination-top justify-content-center mb-0"></ul>
             <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
           </nav>
         </div>
@@ -145,7 +145,7 @@
         <!-- ----------------------------------------------------------------- -->
         <!-- Prev & Next Topbar                                                -->
         <!-- ----------------------------------------------------------------- -->
-        <div style="display: none;" id="event-prevnext-container">
+        <div style="display: none;" id="trial-prevnext-container">
           <div class="row px-2 text-uppercase">
             <div class="col-6 px-1">
               <a id="entryPrev" href=""><i class="fas fa-chevron-left me-2"></i><b><span></span></b></a>
@@ -162,22 +162,22 @@
           <!-- ----------------------------------------------------------------- -->
           <!-- List Items Render Here                                            -->
           <!-- ----------------------------------------------------------------- -->
-          <div class="row event-list list m-n2"></div>
+          <div class="row trial-list list m-n2"></div>
           
           <!-- ----------------------------------------------------------------- -->
           <!-- Pagination                                                        -->
           <!-- ----------------------------------------------------------------- -->
-          <div style="display: none;" class="event-pagination-container">
+          <div style="display: none;" class="trial-pagination-container">
             <nav class="d-flex justify-content-center align-items-center">
               <a class="btn-prev px-1"><i class="fa fa-chevron-left"></i></a>
-              <ul class="pagination event-pagination event-pagination-bottom justify-content-center mb-0"></ul>
+              <ul class="pagination trial-pagination trial-pagination-bottom justify-content-center mb-0"></ul>
               <a class="btn-next px-1"><i class="fa fa-chevron-right"></i></a>
             </nav>
           </div>
         </div>
 
       </div> <!-- End of gallery-card -->
-    </div> <!-- End of event-gallery -->
+    </div> <!-- End of trial-gallery -->
   </div> <!-- End of main-container -->
 
   <!-- ----------------------------------------------------------------- -->
@@ -191,9 +191,9 @@
   <!-- ----------------------------------------------------------------- -->
   <div style="display: none">
     <!-- ----------------------------------------------------------------- -->
-    <!-- Gallery Items - Event Thumb                                     -->
+    <!-- Gallery Items - Trial Thumb                                     -->
     <!-- ----------------------------------------------------------------- -->
-    <div class="col-md-6 p-2" id="event-gallery-item">
+    <div class="col-md-6 p-2" id="trial-gallery-item">
       <div class="card bg-body-tertiary h-100">
         <div class="card-header">
           <div class="row align-items-center">
@@ -213,12 +213,12 @@
           <div class="affiliationbadge"></div>
         </div>
       </div>
-    </div> <!-- End of Event Thumb -->
+    </div> <!-- End of Trial Thumb -->
 
     <!-- ----------------------------------------------------------------- -->
-    <!-- Gallery Profile - Event Card                                    -->
+    <!-- Gallery Profile - Trial Card                                    -->
     <!-- ----------------------------------------------------------------- -->
-    <div class="col-12" id="event-profile">
+    <div class="col-12" id="trial-profile">
 
       <!-- Hero Image -->
       <div class="cd-hero-title m-1 cd-prompt-background">
@@ -381,7 +381,7 @@
       </div>
       <!-- End of Posts -->
 
-    </div> <!-- End of Event Card -->
+    </div> <!-- End of Trial Card -->
 
   </div> <!-- End of Repeat Items -->
 
@@ -406,7 +406,7 @@
 
   <!-- Charadex Script -->
   <script src="/charadex-rp/styles/js/pages/base.js" type="module"></script>
-  <script src="/charadex-rp/styles/js/pages/events.js" type="module"></script>
+  <script src="/charadex-rp/styles/js/pages/trials.js" type="module"></script>
 </body>
 
 </html>

@@ -45,7 +45,7 @@ charadex.sheet = {
     announcements:   'announcements',
     prompts:         'prompts',
     calendar:        'calendar',        // @todo: a calendar
-    events:          'events',
+    trials:          'trials',
     posts:           'posts',
 
     // contentid pages
@@ -59,9 +59,9 @@ charadex.sheet = {
     category: ['All', 'One', 'Two', 'Three', 'Four', 'Five'],
     itemTypes: ['All', 'Currency', 'Voucher', 'Achievement', 'Gatcha', 'Misc'],
     skillTypes: ['All', 'Passive', 'Utility', 'Active'],
-    announcementTypes: ['All', 'General', 'Event', 'Update', 'Plot', 'PSA'],
+    announcementTypes: ['All', 'General', 'Event', 'Trial', 'Update', 'Plot', 'PSA'],
     PromptTypes: ['All', 'Roleplay', 'Writing', 'Illustration', 'Question', 'Meme'],
-    CalendarTypes: ['All', 'Roleplay', 'Event', 'Hiatus', 'Prompt', 'Deadline', 'Holiday', 'Plot', 'Phase'],
+    CalendarTypes: ['All', 'Roleplay', 'Event', 'Trial', 'Hiatus', 'Prompt', 'Deadline', 'Holiday', 'Plot', 'Phase'],
     
     emotions: ['Neutral', 'Happy', 'Manic', 'Angry', 'Sad', 'Nervous', 'Stressed', 'Embarrassed', 'Skeptical', 'Signature'],
 
@@ -603,6 +603,7 @@ charadex.page.announcements = {
     type: { 
       general: 'bg-secondary',
       event: 'bg-warning',
+      trial: 'bg-warning',
       update: 'bg-success',
       plot: 'bg-info',
       psa: 'bg-danger',
@@ -752,6 +753,7 @@ charadex.page.calendar = {
     type: {               // name of the column
       roleplay: 'bg-primary',  // value: 'style',
       event: 'bg-info',
+      trial: 'bg-warning',
       hiatus: 'bg-warning',
       prompt: 'bg-primary',
       deadline: 'bg-danger',
@@ -765,14 +767,14 @@ charadex.page.calendar = {
 
 
 /* --------------------------------------------------------------- */
-/* events.html
+/* trials.html
 /* --------------------------------------------------------------- */
-charadex.page.events = {
+charadex.page.trials = {
 
   sheetID: charadex.sheet.activityid,
-  sheetPage: charadex.sheet.pages.events,
-  sitePage: 'events',
-  dexSelector: 'event',
+  sheetPage: charadex.sheet.pages.trials,
+  sitePage: 'trials',
+  dexSelector: 'trials',
   profileProperty: 'id',
 
   sort: {
@@ -831,7 +833,7 @@ charadex.page.events = {
       sheetID: charadex.sheet.activityid,
       sheetPage: charadex.sheet.pages.posts,
       primaryProperty: 'id',        // The key of the field we are SEARCHING BY in primary array
-      relatedProperty: 'eventid',   // The name of the field we are SEARCHING IN in secondary array
+      relatedProperty: 'trialid',   // The name of the field we are SEARCHING IN in secondary array
       dexSelector: 'post',
       profileProperty: 'timestamp', // The ID of the secondary field
       profileToggle: false,
