@@ -397,8 +397,23 @@ charadex.manageData = {
 
   /* Convert markdown to html
   ===================================================================== */
+
   convertMarkdown(text) {
+    
+    // Add default classes to certain types of tags
+    const classMap = {
+      img: 'img-fluid rounded'
+    }
+
+    const bindings = Object.keys(classMap)
+      .map(key => ({
+        type: 'output',
+        regex: new RegExp(`<${key}(.*)>`, 'g'),
+        replace: `<${key} class="${classMap[key]}" $1>`
+      }));
+
     var converter = new showdown.Converter({
+      headerIds: {prefix: 'h-'},
       headerLevelStart: 2,
       strikethrough: true,
       tasklists: true,
@@ -406,6 +421,7 @@ charadex.manageData = {
       parseImgDimensions: true,
       backslashEscapesHTMLTags: true,
       simpleLineBreaks: true,
+      extensions: [...bindings],
     });
 
     return converter.makeHtml(text);
