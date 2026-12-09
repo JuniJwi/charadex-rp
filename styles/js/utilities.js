@@ -404,7 +404,7 @@ charadex.manageData = {
       tasklists: true,
       simplifiedAutoLink: true,
       parseImgDimensions: true,
-      backslashEscapesHTMLTags: true ,
+      backslashEscapesHTMLTags: true,
       simpleLineBreaks: true,
     });
 
