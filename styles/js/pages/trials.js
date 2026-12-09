@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     charadex.page.trials,
     null,
     async (listData) => {
-
+      // This performs element transformations after the list.js is populated
       console.log("LIST DATA:", listData); 
       if (listData.type == 'profile') {
         // we are viewing the content of the trial chapter
@@ -25,57 +25,44 @@ document.addEventListener("DOMContentLoaded", async () => {
         let chapter = listData.profileArray[0];
 
         // -------------------------- //
-        // get character info
-        // ---------------------------//
-        // we do this because there could be any number of characters participating
-        // in an trial. Just easier to grab them all...
-        let characters = {};
-        let characterData = await charadex.importSheet('characters');
-        for (const character of characterData) {
-          let id = charadex.tools.scrub(character.name);
-          // make character profile url
-          let charLink = charadex.url.addUrlParameters(
-            charadex.url.getPageUrl(charadex.page.masterlist.sitePage),
-            { profile: id });
-          
-          // characters holds character information for sprites and stuff
-          characters[id] = {};
-
-          // add the character profile related items
-          characters[id]['characterlink'] = charLink;
-          let icon = document.createElement('i');
-          if (character.icon) {
-            icon.classList.add(...character.icon.split(' '));
-            icon.style.color = character.rolecolor;
-          }
-          characters[id]['icon'] = icon.cloneNode();
-          characters[id]['color'] = character.rolecolor;
-        }
-
-        console.log("CHARACTERS:", characters);
-        
-        // -------------------------- //
         // get posts
         // ---------------------------//
         if (charadex.tools.checkArray(chapter.posts)) {
+          // Filter out unvalidated posts
+          chapter.posts = chapter.posts.filter((i => i['validated']));
+          
+          // @TODO: There's a whole bunch of stuff here for sub-related data that
+          // could be useful to put into the main logic. Add this todo!
+
+          // Add charadex template...
+          const selector = charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector;
+          let relatedGallery = document.getElementById(`${selector}-gallery`);
+          chapter.posts.forEach((post, ix) => {
+            post.relatedcharacter = relatedGallery.outerHTML.replaceAll(`${selector}`,`${selector}-${ix}`);
+          });
+
+          // Initialize posts on the page
           let posts = await charadex.initialize.page(
             chapter.posts,
             charadex.page.trials.relatedData['posts'],
           );
           console.log('Initialized trial posts!');
-
-          // Set the characters' display
-          let characterLinkElements = document.querySelectorAll('.characterlink');
-          characterLinkElements.forEach((element,ix) => {
-            if (element.text) {
-              const name = element.text;
-              const id = charadex.tools.scrub(name);
-
-              element.href = characters[id]['characterlink'];
-              element.setAttribute('target', '_blank');
+          
+          // Initialize the characters for each post, but using
+          // each post's unique selector...
+          chapter.posts.forEach((post,ix) => {
+            // get characters of posts
+            if (charadex.tools.checkArray(post.characters)) {
+              // we have to customize the selector for each post...!
+              let config = charadex.page.trials.relatedData['posts'].relatedData['characters']
+              charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector = `${selector}-${ix}`
+              let characters = charadex.initialize.page(
+                post.characters,
+                config,
+              );
+              console.log('Post character added...');
             }
           });
-          console.log('Added character information!');
 
           // Adjustments to posts
           let postElements = document.querySelectorAll('.post');
@@ -84,43 +71,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             element.id =  `post-${ix}`;
             let timestampElement = element.querySelector('.timestamp');
             timestampElement.href = `#post-${ix}`;
-            // set the characters' display tags
-            let characterLinkElement = element.querySelector('.characterlink');
-            if (characterLinkElement.text) {
-              const name = characterLinkElement.text;
-              const id = charadex.tools.scrub(name);
-              
-              characterLinkElement.href = characters[id]['characterlink'];
-              characterLinkElement.setAttribute('target', '_blank');
-              characterLinkElement.appendChild(characters[id]['icon'].cloneNode());
-
-              // let's also color their text...
-              // here is the span class for dialogue
-              let speechTemplate = document.createElement('span');
-              speechTemplate.classList.add('speech');
-              speechTemplate.style.color = characters[id]['color'];
-
-              // replacement function
-              function colorSpeech(dialogue) {
-                let dialogueSpan = speechTemplate.cloneNode();
-                dialogueSpan.innerHTML = dialogue;
-                return dialogueSpan.outerHTML;
-              }
-
-              // we want to target the content
-              // let contentElement = element.querySelector('.content');
-              // let queryTargets = ['p', 'li'];
-              // for (const ix in queryTargets) {
-              //   let childElements = contentElement.querySelectorAll(queryTargets[ix]);
-              //   childElements.forEach((element, ix) => {
-              //     element.innerHTML = element.innerHTML.replaceAll(/(?<!=)[“"](.*?)(?<!=)["”](?!>)/g, colorSpeech);
-              //   })
-              // }
-            } // end of 'if there is a character'
           });
           console.log('Formatted posts!');
         }
-        // “|"(.*?)"|”
       }
     });
 

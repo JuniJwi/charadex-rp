@@ -852,8 +852,8 @@ charadex.page.trials = {
       },
 
       pagination: {
-        toggle: true,
-        bottomToggle: true,
+        toggle: false,
+        bottomToggle: false,
         amount: 12,
       },
 
@@ -868,6 +868,25 @@ charadex.page.trials = {
         'summary',
         'content',
       ],
+
+      relatedData: {
+        [charadex.sheet.pages.masterlist]: {
+
+          // This imports the config from the masterlist
+          // So you dont have to repeat yourself
+          ...charadex.page.masterlist, 
+
+          sheetPage: charadex.sheet.pages.masterlist,
+          sitePage: 'characters',
+          primaryProperty: 'character', // name of field of the calling page to search by
+          relatedProperty: 'name',   // name of column to search in related page
+          dexSelector: 'charadex',
+          profileProperty: 'name',     // name of found record of the related page
+          profileToggle: false,
+
+        }
+      },
+
     },
 
   },
