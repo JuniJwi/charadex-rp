@@ -774,7 +774,7 @@ charadex.page.trials = {
   sheetID: charadex.sheet.activityid,
   sheetPage: charadex.sheet.pages.trials,
   sitePage: 'trials',
-  dexSelector: 'trials',
+  dexSelector: 'trial',
   profileProperty: 'id',
 
   sort: {
