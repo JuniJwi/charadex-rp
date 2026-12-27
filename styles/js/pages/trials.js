@@ -64,7 +64,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
             // also, let's make sure the post has media replaced.
             if (post.media) {
-              let media = post.media.split(/\r?\n/)
+              const media = post.media.split(/\r?\n/)
+              let html = ""
               media.forEach((url,ix) => {
                 let mediaId = getVideoId(url);
                 if (mediaId.service == 'youtube') {
@@ -73,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                                   src="https://www.youtube.com/embed/${mediaId.id}?controls=0" frameborder="0" style="position: absolute; top: -100px;"></iframe>
                               </div>`;
                 } else {
-                  let extension = url.split('.').pop();
+                  const extension = url.split('.').pop();
                   html = `<audio controls>
                             <source src="${url}" type="audio/${extension}">
                             ${url}
