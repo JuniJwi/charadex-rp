@@ -1,7 +1,7 @@
 name: Build RSS feed
 
 on:
-  schedule:
+#  schedule:
 #    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
