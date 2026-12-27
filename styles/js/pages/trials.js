@@ -45,48 +45,62 @@ document.addEventListener("DOMContentLoaded", async () => {
           let posts = await charadex.initialize.page(
             chapter.posts,
             charadex.page.trials.relatedData['posts'],
-          );
-          console.log('Initialized trial posts!');
-          
-          // Initialize the characters for each post, but using
-          // each post's unique selector...
-          chapter.posts.forEach((post,ix) => {
-            // get characters of posts
-            if (charadex.tools.checkArray(post.characters)) {
-              // we have to customize the selector for each post...!
-              let config = charadex.page.trials.relatedData['posts'].relatedData['characters']
-              charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector = `${selector}-${ix}`
-              let characters = charadex.initialize.page(
-                post.characters,
-                config,
-              );
-              console.log('Post character added...');
-            }
-            // also, let's make sure the post has media replaced.
-            if (post.media) {
-              const media = post.media.split(/\r?\n/)
-              let html = ""
-              media.forEach((url,ix) => {
-                let mediaId = getVideoId(url);
-                if (mediaId.service == 'youtube') {
-                  html = `<div style="position: relative; height: 100px; border-radius: 10px; overflow: hidden;">
-                              <iframe width="200" height="300"
-                                  src="https://www.youtube.com/embed/${mediaId.id}?controls=0" frameborder="0" style="position: absolute; top: -100px;"></iframe>
-                              </div>`;
-                } else {
-                  const extension = url.split('.').pop();
-                  html = `<audio controls>
-                            <source src="${url}" type="audio/${extension}">
-                            ${url}
-                          </audio>`;
+            async (arr) => { // dataCallback
+              for (let post of arr) {
+                // let's make sure the post has media replaced.
+                if (post.media) {
+                  const media = post.media.split(/\r?\n/)
+                  let html = ""
+                  media.forEach((url,ix) => {
+                    let mediaId = getVideoId(url);
+                    if (mediaId.service === 'youtube') {
+                      html = `<div class="mx-auto" style="position: relative; height: 100px; width: 200px; border-radius: 10px; overflow: hidden;">
+                                  <iframe width="200" height="300"
+                                      src="https://www.youtube.com/embed/${mediaId.id}?controls=0" frameborder="0" style="position: absolute; top: -100px;"></iframe>
+                                  </div>`;
+                    } else {
+                      const extension = url.split('.').pop();
+                      if (extension === 'mp4') {
+                        html = `<video width="320" height="240" controls>
+                                  <source src="${url}" type="video/${extension}">
+                                  ${url}
+                                </video>`;
+                      } else {
+                        html = `<audio controls>
+                                  <source src="${url}" type="audio/${extension}">
+                                  ${url}
+                                </audio>`;
+                      }
+                    }
+                    if (post.content.includes("🎵🎵🎵")) {
+                      post.content = post.content.replace("🎵🎵🎵", html);
+                    }
+                    console.log(post.content)
+                  });
                 }
-                if (post.content.includes("🎵🎵🎵")) {
-                  post.content.replace("🎵🎵🎵", html);
+              }
+            },
+            async (postData) => { // listCallback
+              // Initialize the characters for each post, but using
+              // each post's unique selector...
+              console.log("POST DATA:", postData); 
+              postData.array.forEach((post,ix) => {
+                // get characters of posts
+                if (charadex.tools.checkArray(post.characters)) {
+                  // we have to customize the selector for each post...!
+                  let config = charadex.page.trials.relatedData['posts'].relatedData['characters']
+                  charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector = `${selector}-${ix}`
+                  let characters = charadex.initialize.page(
+                    post.characters,
+                    config,
+                  );
+                  console.log('Post character added...');
                 }
               });
             }
-          });
-
+          );
+          console.log('Initialized trial posts!');
+          
           // Adjustments to posts
           let postElements = document.querySelectorAll('.post');
           postElements.forEach((element, ix) => {
@@ -96,6 +110,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             timestampElement.href = `#post-${ix}`;
           });
           console.log('Formatted posts!');
+          
         }
       }
     });
