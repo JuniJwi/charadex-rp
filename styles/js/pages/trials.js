@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           const selector = charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector;
           let relatedGallery = document.getElementById(`${selector}-gallery`);
           chapter.posts.forEach((post, ix) => {
-            post.relatedcharacter = relatedGallery.outerHTML.replaceAll(`${selector}`,`${selector}-${ix}`);
+            post.relatedcharacter = relatedGallery.outerHTML.replaceAll(`${selector}`,`${selector}-${charadex.tools.scrub(post.timestamp)}`);
           });
 
           // Initialize posts on the page
@@ -75,7 +75,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                     if (post.content.includes("🎵🎵🎵")) {
                       post.content = post.content.replace("🎵🎵🎵", html);
                     }
-                    console.log(post.content)
                   });
                 }
               }
@@ -89,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (charadex.tools.checkArray(post.characters)) {
                   // we have to customize the selector for each post...!
                   let config = charadex.page.trials.relatedData['posts'].relatedData['characters']
-                  charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector = `${selector}-${ix}`
+                  charadex.page.trials.relatedData['posts'].relatedData['characters'].dexSelector = `${selector}-${charadex.tools.scrub(post.timestamp)}`
                   let characters = charadex.initialize.page(
                     post.characters,
                     config,
